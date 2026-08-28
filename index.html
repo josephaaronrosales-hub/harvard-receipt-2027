@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Harvard Receipt | Class of 2027</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background: #f7f4ef;
+  color: #111;
+}
+
+.container {
+  max-width: 680px;
+  margin: auto;
+  padding: 28px 20px 60px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.label {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #a41034;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: 42px;
+  line-height: 1;
+  margin: 0 0 14px;
+}
+
+.subtitle {
+  font-size: 19px;
+  color: #555;
+  line-height: 1.5;
+}
+
+.card {
+  background: white;
+  border: 1px solid #ddd8d0;
+  padding: 28px;
+  margin-top: 25px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.06);
+}
+
+.question {
+  font-size: 25px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 14px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  background: #a41034;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+button:hover {
+  background: #83102b;
+}
+
+.receipt {
+  display: none;
+  margin-top: 30px;
+  background: #fff;
+  border: 1px solid #111;
+  padding: 30px 25px;
+  position: relative;
+}
+
+.receipt h2 {
+  text-align: center;
+  font-size: 26px;
+  margin: 0 0 22px;
+  color: #a41034;
+}
+
+.receipt-line {
+  border-bottom: 1px dotted #aaa;
+  padding: 11px 0;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.total {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 2px solid #111;
+  text-align: center;
+}
+
+.total-small {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #555;
+}
+
+.total-big {
+  font-size: 25px;
+  font-weight: bold;
+  color: #a41034;
+  margin-top: 8px;
+}
+
+.giveback {
+  margin-top: 35px;
+  text-align: center;
+  padding-top: 25px;
+  border-top: 1px solid #ddd;
+}
+
+.giveback h3 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.giveback p {
+  color: #555;
+  line-height: 1.5;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 35px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: #777;
+}
+
+@media(max-width:500px) {
+  h1 {
+    font-size: 34px;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .question {
+    font-size: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <div class="label">HARVARD COLLEGE FUND • CLASS OF 2027</div>
+
+    <h1>The Harvard Receipt</h1>
+
+    <div class="subtitle">
+      What has Harvard given you?<br>
+      And what will you leave behind?
+    </div>
+  </div>
+
+  <div class="card">
+
+    <div class="question">
+      Build Your Harvard Receipt
+    </div>
+
+    <input id="place"
+      placeholder="A place that became home">
+
+    <input id="person"
+      placeholder="A person who changed your life">
+
+    <input id="opportunity"
+      placeholder="An opportunity you never expected">
+
+    <input id="memory"
+      placeholder="A memory you'll carry forever">
+
+    <input id="community"
+      placeholder="A community that shaped you">
+
+    <button onclick="createReceipt()">
+      CREATE MY HARVARD RECEIPT
+    </button>
+
+  </div>
+
+  <div class="receipt" id="receipt">
+
+    <h2>MY HARVARD RECEIPT</h2>
+
+    <div class="receipt-line" id="rPlace"></div>
+
+    <div class="receipt-line" id="rPerson"></div>
+
+    <div class="receipt-line" id="rOpportunity"></div>
+
+    <div class="receipt-line" id="rMemory"></div>
+
+    <div class="receipt-line" id="rCommunity"></div>
+
+    <div class="receipt-line">
+      Four years of experiences and memories
+    </div>
+
+    <div class="total">
+      <div class="total-small">TOTAL</div>
+      <div class="total-big">
+        IMPOSSIBLE TO CALCULATE
+      </div>
+    </div>
+
+    <div class="giveback">
+
+      <h3>What will you give back?</h3>
+
+      <p>
+        Someone invested in your Harvard experience.
+        One day, you have the opportunity to invest
+        in someone else's.
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="footer">
+    A Class of 2027 engagement concept for the Harvard College Fund
+  </div>
+
+</div>
+
+<script>
+
+function createReceipt() {
+
+  const place =
+    document.getElementById("place").value ||
+    "A place that became home";
+
+  const person =
+    document.getElementById("person").value ||
+    "A person who changed my life";
+
+  const opportunity =
+    document.getElementById("opportunity").value ||
+    "An opportunity I never expected";
+
+  const memory =
+    document.getElementById("memory").value ||
+    "A memory I'll carry forever";
+
+  const community =
+    document.getElementById("community").value ||
+    "A community that shaped me";
+
+  document.getElementById("rPlace").innerHTML =
+    "HOME: " + place;
+
+  document.getElementById("rPerson").innerHTML =
+    "PERSON: " + person;
+
+  document.getElementById("rOpportunity").innerHTML =
+    "OPPORTUNITY: " + opportunity;
+
+  document.getElementById("rMemory").innerHTML =
+    "MEMORY: " + memory;
+
+  document.getElementById("rCommunity").innerHTML =
+    "COMMUNITY: " + community;
+
+  document.getElementById("receipt").style.display = "block";
+
+  document.getElementById("receipt").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+</script>
+
+</body>
+</html>
